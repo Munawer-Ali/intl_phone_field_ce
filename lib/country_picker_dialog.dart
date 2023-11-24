@@ -22,6 +22,8 @@ class PickerDialogStyle {
 
   final EdgeInsets? searchFieldPadding;
 
+  final TextStyle? searchFieldTextStyle;
+
   final double? width;
 
   final TextStyle? searchTextStyle;
@@ -38,6 +40,7 @@ class PickerDialogStyle {
     this.searchFieldCursorColor,
     this.searchFieldInputDecoration,
     this.searchFieldPadding,
+    this.searchFieldTextStyle,
     this.width,
   });
 }
@@ -103,6 +106,7 @@ class _CountryPickerDialogState extends State<CountryPickerDialog> {
               child: TextField(
                 style: widget.style?.searchTextStyle,
                 cursorColor: widget.style?.searchFieldCursorColor,
+                style: widget.style?.searchFieldTextStyle,
                 decoration: widget.style?.searchFieldInputDecoration ??
                     InputDecoration(
                       suffixIcon: const Icon(Icons.search),
