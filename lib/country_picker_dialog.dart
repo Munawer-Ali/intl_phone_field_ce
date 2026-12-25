@@ -26,11 +26,12 @@ class PickerDialogStyle {
 
   final double? width;
 
+  /// Same as [searchFieldTextStyle].
+  @Deprecated('Use searchFieldTextStyle')
   final TextStyle? searchTextStyle;
 
-
   PickerDialogStyle({
-    this.searchTextStyle,
+    @Deprecated('Use searchFieldTextStyle') this.searchTextStyle,
     this.backgroundColor,
     this.countryCodeStyle,
     this.countryNameStyle,
@@ -104,9 +105,9 @@ class _CountryPickerDialogState extends State<CountryPickerDialog> {
             Padding(
               padding: widget.style?.searchFieldPadding ?? const EdgeInsets.all(0),
               child: TextField(
-                style: widget.style?.searchTextStyle,
+                // ignore: deprecated_member_use_from_same_package
+                style: widget.style?.searchFieldTextStyle ?? widget.style?.searchTextStyle,
                 cursorColor: widget.style?.searchFieldCursorColor,
-                style: widget.style?.searchFieldTextStyle,
                 decoration: widget.style?.searchFieldInputDecoration ??
                     InputDecoration(
                       suffixIcon: const Icon(Icons.search),
