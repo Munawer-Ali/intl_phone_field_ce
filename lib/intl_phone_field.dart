@@ -256,6 +256,15 @@ class IntlPhoneField extends StatefulWidget {
   /// This value controls how far from the edges of a [Scrollable] the TextField will be positioned after the scroll.
   final EdgeInsets scrollPadding;
 
+  /// Size of the country flag. Used as font size for the emoji flag and as
+  /// width for the image flag on web.
+  ///
+  /// Defaults to 18 (emoji) and 32 (web).
+  final double? flagSize;
+
+  /// Called for each tap that occurs outside of the text field.
+  final TapRegionCallback? onTapOutside;
+
   const IntlPhoneField({
     Key? key,
     this.formFieldKey,
@@ -304,6 +313,8 @@ class IntlPhoneField extends StatefulWidget {
     this.flagsButtonMargin = EdgeInsets.zero,
     this.magnifierConfiguration,
     this.scrollPadding = const EdgeInsets.all(20.0),
+    this.flagSize,
+    this.onTapOutside,
   }) : super(key: key);
 
   @override
@@ -317,6 +328,27 @@ class _IntlPhoneFieldState extends State<IntlPhoneField> {
   late String number;
 
   String? validatorMessage;
+
+  PhoneNumber _phoneNumber(String number) => PhoneNumber(
+        countryISOCode: _selectedCountry.code,
+        countryCode: '+${_selectedCountry.fullCountryCode}',
+        number: number,
+      );
+
+  String get _currentText => widget.controller?.text ?? number;
+
+  String? _runValidator(PhoneNumber phoneNumber) {
+    final result = widget.validator?.call(phoneNumber);
+    if (result is Future<String?>) {
+      result.then((msg) {
+        if (mounted && msg != validatorMessage) {
+          setState(() => validatorMessage = msg);
+        }
+      });
+      return validatorMessage;
+    }
+    return result;
+  }
 
   @override
   void initState() {
@@ -354,15 +386,7 @@ class _IntlPhoneFieldState extends State<IntlPhoneField> {
         number: widget.initialValue ?? '',
       );
 
-      final value = widget.validator?.call(initialPhoneNumber);
-
-      if (value is String) {
-        validatorMessage = value;
-      } else {
-        (value as Future).then((msg) {
-          validatorMessage = msg;
-        });
-      }
+      validatorMessage = _runValidator(initialPhoneNumber);
     }
   }
 
@@ -383,6 +407,12 @@ class _IntlPhoneFieldState extends State<IntlPhoneField> {
             _selectedCountry = country;
             widget.onCountryChanged?.call(country);
             setState(() {});
+            final phoneNumber = _phoneNumber(_currentText);
+            if (widget.autovalidateMode != null &&
+                widget.autovalidateMode != AutovalidateMode.disabled) {
+              validatorMessage = _runValidator(phoneNumber);
+            }
+            widget.onChanged?.call(phoneNumber);
           },
         ),
       ),
@@ -424,27 +454,20 @@ class _IntlPhoneFieldState extends State<IntlPhoneField> {
           ),
         );
       },
-      onChanged: (value) async {
-        final phoneNumber = PhoneNumber(
-          countryISOCode: _selectedCountry.code,
-          countryCode: '+${_selectedCountry.fullCountryCode}',
-          number: value,
-        );
-
-        if (widget.autovalidateMode != AutovalidateMode.disabled) {
-          validatorMessage = await widget.validator?.call(phoneNumber);
-        }
-
-        widget.onChanged?.call(phoneNumber);
+      onChanged: (value) {
+        number = value;
+        widget.onChanged?.call(_phoneNumber(value));
       },
       validator: (value) {
-        if (value == null || !isNumeric(value)) return validatorMessage;
-        if (!widget.disableLengthCheck) {
-          return value.length >= _selectedCountry.minLength && value.length <= _selectedCountry.maxLength
-              ? null
-              : widget.invalidNumberMessage;
+        value ??= '';
+        if (value.isNotEmpty) {
+          if (!isNumeric(value)) return widget.invalidNumberMessage;
+          if (!widget.disableLengthCheck &&
+              (value.length < _selectedCountry.minLength || value.length > _selectedCountry.maxLength)) {
+            return widget.invalidNumberMessage;
+          }
         }
-
+        validatorMessage = _runValidator(_phoneNumber(value));
         return validatorMessage;
       },
       maxLength: widget.disableLengthCheck ? null : _selectedCountry.maxLength,
@@ -456,6 +479,7 @@ class _IntlPhoneFieldState extends State<IntlPhoneField> {
       textInputAction: widget.textInputAction,
       autovalidateMode: widget.autovalidateMode,
       scrollPadding: widget.scrollPadding,
+      onTapOutside: widget.onTapOutside,
     );
   }
 
@@ -487,17 +511,19 @@ class _IntlPhoneFieldState extends State<IntlPhoneField> {
                       ? Image.asset(
                           'assets/flags/${_selectedCountry.code.toLowerCase()}.png',
                           package: 'intl_phone_field',
-                          width: 32,
+                          width: widget.flagSize ?? 32,
                         )
                       : Text(
                           _selectedCountry.flag,
-                          style: const TextStyle(fontSize: 18),
+                          style: TextStyle(fontSize: widget.flagSize ?? 18),
                         ),
                   const SizedBox(width: 8),
                 ],
                 FittedBox(
                   child: Text(
-                    '+${_selectedCountry.dialCode}',
+                    _selectedCountry.regionCode.isEmpty
+                        ? '+${_selectedCountry.dialCode}'
+                        : '+${_selectedCountry.dialCode} ${_selectedCountry.regionCode}',
                     style: widget.dropdownTextStyle,
                   ),
                 ),
