@@ -1,5 +1,5 @@
-import 'package:intl_phone_field/countries.dart';
-import 'package:intl_phone_field/phone_number.dart';
+import 'package:intl_phone_field_ce/countries.dart';
+import 'package:intl_phone_field_ce/phone_number.dart';
 import 'package:test/test.dart';
 
 void main() {

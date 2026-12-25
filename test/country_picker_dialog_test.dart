@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intl_phone_field/countries.dart';
-import 'package:intl_phone_field/country_picker_dialog.dart';
+import 'package:intl_phone_field_ce/countries.dart';
+import 'package:intl_phone_field_ce/country_picker_dialog.dart';
 
 void main() {
   final cuba = countries.firstWhere((c) => c.code == 'CU');

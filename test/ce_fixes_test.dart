@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intl_phone_field/intl_phone_field.dart';
-import 'package:intl_phone_field/phone_number.dart';
+import 'package:intl_phone_field_ce/intl_phone_field.dart';
+import 'package:intl_phone_field_ce/phone_number.dart';
 
 Widget _app(Widget child) => MaterialApp(home: Scaffold(body: child));
 

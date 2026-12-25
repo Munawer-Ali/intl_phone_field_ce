@@ -1,3 +1,29 @@
+## [4.0.0]
+
+First release as `intl_phone_field_ce`, a maintained fork of `intl_phone_field` 3.3.0.
+
+**Breaking**
+- Requires Dart 3.4 / Flutter 3.22.
+- Non numeric input now fails validation with `invalidNumberMessage`.
+- `validator` is called from the form validator, so its message shows on `FormState.validate()` and alongside the length check.
+
+**Fixes**
+- Italy listed as Italy (+39), Cayman Islands +1345, Vatican City +39 06698 (#454 by @Brughth)
+- Phone lengths: Argentina, Uruguay (#449), Indonesia (#385), Belarus (#375), Brazil (#335), Madagascar (#326), Kenya (#432), Congo (#404)
+- Guernsey, Jersey and Isle of Man get their region codes, +44 numbers resolve to the United Kingdom
+- Country button shows the region code, e.g. `+44 1481`
+- Changing the country calls `onChanged` with the new number (#416)
+- RangeError when tapping a country in the picker (#454)
+- Initial value with country code is only stripped when it is longer than maxLength
+- `PhoneNumber.fromCompleteNumber` accepts spaces and dashes (#364 by @ibraheemalayan)
+- Locale lookup uses lowercase language codes (#403, #332)
+- Updated Syria flag (#448)
+
+**New**
+- `flagSize` (#447), `onTapOutside` (#441), `scrollPadding` (#355 by @mattbajorek)
+- `PickerDialogStyle.searchFieldTextStyle` (#336, #414)
+- Custom `autofillHints` (#368 by @benlrichards)
+
 ## [3.3.0] - Release
 
 - Add `magnifierConfiguration` to customize the magnifier.
