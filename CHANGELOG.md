@@ -1,3 +1,7 @@
+## [4.0.1]
+
+- README: FAQ.
+
 ## [4.0.0]
 
 First release as `intl_phone_field_ce`, a maintained fork of `intl_phone_field` 3.3.0.

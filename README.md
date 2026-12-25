@@ -15,7 +15,7 @@ This is a maintained fork of [intl_phone_field](https://pub.dev/packages/intl_ph
 
 ```yaml
 dependencies:
-  intl_phone_field_ce: ^4.0.0
+  intl_phone_field_ce: ^4.0.1
 ```
 
 Replace `package:intl_phone_field/` with `package:intl_phone_field_ce/` in your imports. Nothing else changes.
@@ -50,7 +50,7 @@ Or, add the following to your `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  intl_phone_field_ce: ^4.0.0
+  intl_phone_field_ce: ^4.0.1
 ```
 
 Sometimes you may want to use the latest version of the package, instead of a published version. To do that, use the `git` syntax:
@@ -138,3 +138,20 @@ Comment on Issue or Pull Request, asking @all-contributors to add a contributor:
 This project is licensed under the MIT license. See [LICENSE](LICENSE) for more information.
 
 
+
+## FAQ
+
+**Is intl_phone_field still maintained?**
+The original `intl_phone_field` package has not had a release in a long time and many issues and pull requests are still open. `intl_phone_field_ce` is a maintained fork that keeps the same API and gets regular updates.
+
+**How do I migrate from intl_phone_field to intl_phone_field_ce?**
+Change the dependency in `pubspec.yaml` to `intl_phone_field_ce` and replace `package:intl_phone_field/` with `package:intl_phone_field_ce/` in your imports. That's it.
+
+**intl_phone_field shows the wrong code for Italy?**
+Fixed in `intl_phone_field_ce`: Italy is +39. Several other country codes and lengths are corrected too, see the changelog.
+
+**intl_phone_field validator not working?**
+In `intl_phone_field_ce` the `validator` runs on `FormState.validate()` and its message shows even when the length check is enabled.
+
+**Where do I report bugs?**
+On the [intl_phone_field_ce issue tracker](https://github.com/Munawer-Ali/intl_phone_field_ce/issues).
