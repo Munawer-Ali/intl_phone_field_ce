@@ -1,3 +1,7 @@
+## [4.0.2]
+
+- Secure links in README, lint fixes.
+
 ## [4.0.1]
 
 - README: FAQ.

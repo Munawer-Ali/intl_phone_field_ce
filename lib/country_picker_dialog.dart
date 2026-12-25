@@ -56,7 +56,7 @@ class CountryPickerDialog extends StatefulWidget {
   final String languageCode;
 
   const CountryPickerDialog({
-    Key? key,
+    super.key,
     required this.searchText,
     required this.languageCode,
     required this.countryList,
@@ -64,7 +64,7 @@ class CountryPickerDialog extends StatefulWidget {
     required this.selectedCountry,
     required this.filteredCountries,
     this.style,
-  }) : super(key: key);
+  });
 
   @override
   State<CountryPickerDialog> createState() => _CountryPickerDialogState();
@@ -79,7 +79,9 @@ class _CountryPickerDialogState extends State<CountryPickerDialog> {
     _selectedCountry = widget.selectedCountry;
     _filteredCountries = widget.filteredCountries.toList()
       ..sort(
-        (a, b) => a.localizedName(widget.languageCode).compareTo(b.localizedName(widget.languageCode)),
+        (a, b) => a
+            .localizedName(widget.languageCode)
+            .compareTo(b.localizedName(widget.languageCode)),
       );
 
     super.initState();
@@ -103,10 +105,12 @@ class _CountryPickerDialogState extends State<CountryPickerDialog> {
         child: Column(
           children: <Widget>[
             Padding(
-              padding: widget.style?.searchFieldPadding ?? const EdgeInsets.all(0),
+              padding:
+                  widget.style?.searchFieldPadding ?? const EdgeInsets.all(0),
               child: TextField(
                 // ignore: deprecated_member_use_from_same_package
-                style: widget.style?.searchFieldTextStyle ?? widget.style?.searchTextStyle,
+                style: widget.style?.searchFieldTextStyle ??
+                    widget.style?.searchTextStyle,
                 cursorColor: widget.style?.searchFieldCursorColor,
                 decoration: widget.style?.searchFieldInputDecoration ??
                     InputDecoration(
@@ -116,7 +120,9 @@ class _CountryPickerDialogState extends State<CountryPickerDialog> {
                 onChanged: (value) {
                   _filteredCountries = widget.countryList.stringSearch(value)
                     ..sort(
-                      (a, b) => a.localizedName(widget.languageCode).compareTo(b.localizedName(widget.languageCode)),
+                      (a, b) => a
+                          .localizedName(widget.languageCode)
+                          .compareTo(b.localizedName(widget.languageCode)),
                     );
                   if (mounted) setState(() {});
                 },
@@ -133,36 +139,39 @@ class _CountryPickerDialogState extends State<CountryPickerDialog> {
                   // it by index then throws a RangeError.
                   final country = _filteredCountries[index];
                   return Column(
-                  children: <Widget>[
-                    ListTile(
-                      leading: kIsWeb
-                          ? Image.asset(
-                              'assets/flags/${country.code.toLowerCase()}.png',
-                              package: 'intl_phone_field_ce',
-                              width: 32,
-                            )
-                          : Text(
-                              country.flag,
-                              style: const TextStyle(fontSize: 18),
-                            ),
-                      contentPadding: widget.style?.listTilePadding,
-                      title: Text(
-                        country.localizedName(widget.languageCode),
-                        style: widget.style?.countryNameStyle ?? const TextStyle(fontWeight: FontWeight.w700),
+                    children: <Widget>[
+                      ListTile(
+                        leading: kIsWeb
+                            ? Image.asset(
+                                'assets/flags/${country.code.toLowerCase()}.png',
+                                package: 'intl_phone_field_ce',
+                                width: 32,
+                              )
+                            : Text(
+                                country.flag,
+                                style: const TextStyle(fontSize: 18),
+                              ),
+                        contentPadding: widget.style?.listTilePadding,
+                        title: Text(
+                          country.localizedName(widget.languageCode),
+                          style: widget.style?.countryNameStyle ??
+                              const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        trailing: Text(
+                          '+${country.dialCode}',
+                          style: widget.style?.countryCodeStyle ??
+                              const TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        onTap: () {
+                          _selectedCountry = country;
+                          widget.onCountryChanged(_selectedCountry);
+                          Navigator.of(context).pop();
+                        },
                       ),
-                      trailing: Text(
-                        '+${country.dialCode}',
-                        style: widget.style?.countryCodeStyle ?? const TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                      onTap: () {
-                        _selectedCountry = country;
-                        widget.onCountryChanged(_selectedCountry);
-                        Navigator.of(context).pop();
-                      },
-                    ),
-                    widget.style?.listTileDivider ?? const Divider(thickness: 1),
-                  ],
-                );
+                      widget.style?.listTileDivider ??
+                          const Divider(thickness: 1),
+                    ],
+                  );
                 },
               ),
             ),

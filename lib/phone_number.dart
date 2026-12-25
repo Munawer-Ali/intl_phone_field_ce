@@ -30,12 +30,16 @@ class PhoneNumber {
       Country country = getCountry(completeNumber);
       String number;
       if (completeNumber.startsWith('+')) {
-        number = completeNumber.substring(1 + country.dialCode.length + country.regionCode.length);
+        number = completeNumber
+            .substring(1 + country.dialCode.length + country.regionCode.length);
       } else {
-        number = completeNumber.substring(country.dialCode.length + country.regionCode.length);
+        number = completeNumber
+            .substring(country.dialCode.length + country.regionCode.length);
       }
       return PhoneNumber(
-          countryISOCode: country.code, countryCode: country.dialCode + country.regionCode, number: number);
+          countryISOCode: country.code,
+          countryCode: country.dialCode + country.regionCode,
+          number: number);
     } on InvalidCharactersException {
       rethrow;
       // ignore: unused_catch_clause
@@ -71,11 +75,13 @@ class PhoneNumber {
       throw InvalidCharactersException();
     }
 
-    final digits = phoneNumber.startsWith('+') ? phoneNumber.substring(1) : phoneNumber;
+    final digits =
+        phoneNumber.startsWith('+') ? phoneNumber.substring(1) : phoneNumber;
     Country? best;
     for (final country in countries) {
       final code = country.dialCode + country.regionCode;
-      if (digits.startsWith(code) && (best == null || code.length > best.fullCountryCode.length)) {
+      if (digits.startsWith(code) &&
+          (best == null || code.length > best.fullCountryCode.length)) {
         best = country;
       }
     }
@@ -84,5 +90,6 @@ class PhoneNumber {
   }
 
   @override
-  String toString() => 'PhoneNumber(countryISOCode: $countryISOCode, countryCode: $countryCode, number: $number)';
+  String toString() =>
+      'PhoneNumber(countryISOCode: $countryISOCode, countryCode: $countryCode, number: $number)';
 }
