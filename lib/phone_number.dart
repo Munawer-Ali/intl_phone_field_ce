@@ -71,11 +71,16 @@ class PhoneNumber {
       throw InvalidCharactersException();
     }
 
-    if (phoneNumber.startsWith('+')) {
-      return countries
-          .firstWhere((country) => phoneNumber.substring(1).startsWith(country.dialCode + country.regionCode));
+    final digits = phoneNumber.startsWith('+') ? phoneNumber.substring(1) : phoneNumber;
+    Country? best;
+    for (final country in countries) {
+      final code = country.dialCode + country.regionCode;
+      if (digits.startsWith(code) && (best == null || code.length > best.fullCountryCode.length)) {
+        best = country;
+      }
     }
-    return countries.firstWhere((country) => phoneNumber.startsWith(country.dialCode + country.regionCode));
+    if (best == null) throw StateError('No country found for $phoneNumber');
+    return best;
   }
 
   @override
