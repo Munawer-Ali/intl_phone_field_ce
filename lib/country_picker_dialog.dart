@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart' show kIsWeb;
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:intl_phone_field_ce/countries.dart';
 import 'package:intl_phone_field_ce/helpers.dart';

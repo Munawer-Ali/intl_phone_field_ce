@@ -1,6 +1,6 @@
 name: intl_phone_field_ce
 description: Maintained fork of intl_phone_field. Phone number input with country picker, fixed country codes and lengths, and working validation.
-version: 4.0.2
+version: 4.0.3
 repository: https://github.com/Munawer-Ali/intl_phone_field_ce
 issue_tracker: https://github.com/Munawer-Ali/intl_phone_field_ce/issues
 topics:
