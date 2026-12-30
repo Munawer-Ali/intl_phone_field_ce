@@ -7,6 +7,8 @@ A customised Flutter TextFormField to input international phone number along wit
 
 This widget can be used to make customised text field to take phone number input for any country along with an option to choose country code from a dropdown.
 
+<img src="https://raw.githubusercontent.com/Munawer-Ali/intl_phone_field_ce/main/screenshots/intl_phone_field.png" width="360" alt="IntlPhoneField with country codes and validation" />
+
 ## About this fork
 
 This is a maintained fork of [intl_phone_field](https://pub.dev/packages/intl_phone_field) by Vansh Goel and @marcaureln. The original repository is no longer maintained and its README asks people to fork it, so here it is. Thanks to both of them and to everyone whose pull requests are merged here.
@@ -15,7 +17,7 @@ This is a maintained fork of [intl_phone_field](https://pub.dev/packages/intl_ph
 
 ```yaml
 dependencies:
-  intl_phone_field_ce: ^4.0.2
+  intl_phone_field_ce: ^4.0.4
 ```
 
 Replace `package:intl_phone_field/` with `package:intl_phone_field_ce/` in your imports. Nothing else changes.
@@ -50,7 +52,7 @@ Or, add the following to your `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  intl_phone_field_ce: ^4.0.2
+  intl_phone_field_ce: ^4.0.4
 ```
 
 Sometimes you may want to use the latest version of the package, instead of a published version. To do that, use the `git` syntax:

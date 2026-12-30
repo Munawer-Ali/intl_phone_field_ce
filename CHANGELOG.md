@@ -1,3 +1,7 @@
+## [4.0.4]
+
+* Screenshot on pub.dev and in the README, topics for pub.dev search.
+
 ## [4.0.3]
 
 * Imports `package:flutter/widgets.dart` wherever Material isn't needed, so the package analyzes cleanly on Flutter 3.47+ (Material moving to `material_ui`) and still supports older Flutter versions.
